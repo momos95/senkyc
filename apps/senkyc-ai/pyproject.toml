@@ -14,6 +14,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Moteur OCR facultatif (lourd : PyTorch). Spécification de version non vérifiée depuis l'environnement de
+# rédaction (PyPI inaccessible) : à confirmer à la première installation.
+ocr = [
+    "python-doctr[torch]>=0.9,<1",
+]
 dev = [
     "pytest>=8",
     "httpx>=0.27",

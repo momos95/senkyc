@@ -102,6 +102,7 @@ curl http://localhost:8080/actuator/health/readiness   # {"status":"UP"}
 mvn -B test                                       # Java : tests unitaires uniquement (sans Docker)
 mvn -B verify                                     # + tests d'intégration (Testcontainers : Docker requis, échec sinon)
 cd apps/senkyc-ai && pip install ".[dev]" && ruff check . && pytest
+# OCR (facultatif, lourd) : pip install ".[ocr]" puis SENKYC_AI_OCR_ENGINE=doctr
 docker compose config --quiet                     # validation de la syntaxe Compose
 ```
 

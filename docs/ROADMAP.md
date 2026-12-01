@@ -23,4 +23,6 @@ Plan de livraison : voir le cahier des charges (12 semaines). Ce fichier suit ce
 | 8 | Avis juridique : durées de rétention (30 jours provisoires), conformité par pays, autorisations d'accès aux services officiels | Hors périmètre du dépôt | — |
 
 ## Semaine 4 (en cours) : OCR et extraction des informations
-Voir `docs/adr/0012-ocr-et-extraction.md` quand il sera écrit.
+Voir `docs/adr/0012-ocr-et-extraction.md`.
+- Fait : analyse MRZ (TD1/TD3) avec clés de contrôle, abstraction OCR + moteur docTR optionnel, endpoint `/v1/documents/extract`.
+- Reste : essai réel de docTR en local ; champs imprimés de la CNI ; branchement côté Java (appel, stockage chiffré du résultat) à décider avec le propriétaire.
