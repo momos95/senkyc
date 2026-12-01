@@ -2,6 +2,7 @@ package sn.senkyc.api.verification.adapter.in.web;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -195,11 +196,12 @@ class VerificationControllerTest {
 
     @Test
     void storageProblemsReturn503() throws Exception {
-        when(service.uploadDocument(any(), any(), any(), any())).thenThrow(new StorageNotConfiguredException());
+        doThrow(new StorageNotConfiguredException()).when(service).uploadDocument(any(), any(), any(), any());
         mockMvc.perform(multipart("/api/v1/verifications/{id}/documents", ID).file(file()).param("part", "SELFIE").with(writer()))
                 .andExpect(status().isServiceUnavailable());
 
-        when(service.uploadDocument(any(), any(), any(), any())).thenThrow(new StorageException("down"));
+        // doThrow : un nouveau when(service.uploadDocument(...)) rappellerait la méthode déjà programmée pour échouer.
+        doThrow(new StorageException("down")).when(service).uploadDocument(any(), any(), any(), any());
         mockMvc.perform(multipart("/api/v1/verifications/{id}/documents", ID).file(file()).param("part", "SELFIE").with(writer()))
                 .andExpect(status().isServiceUnavailable());
     }

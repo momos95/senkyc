@@ -25,6 +25,7 @@ import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import sn.senkyc.api.platform.pagination.PageResult;
 import sn.senkyc.api.platform.web.CorrelationIdFilter;
 import sn.senkyc.api.tenant.application.TenantService;
+import sn.senkyc.api.verification.application.VerificationService;
 
 /** Vérifie la posture fail-closed et les règles d'autorisation (sans Keycloak ni base de données). */
 @WebMvcTest
@@ -39,6 +40,10 @@ class SecurityConfigTest {
 
     @MockitoBean
     private TenantService tenantService;
+
+    // @WebMvcTest charge tous les contrôleurs : celui des vérifications a besoin de son service.
+    @MockitoBean
+    private VerificationService verificationService;
 
     private static RequestPostProcessor withAuthorities(String... authorities) {
         GrantedAuthority[] granted = java.util.Arrays.stream(authorities)
